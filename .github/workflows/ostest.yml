@@ -40,7 +40,6 @@ jobs:
           test "${RUNNER_OS}" != macOS || URL="https://linux.com/"
           test "${RUNNER_OS}" != Windows || URL="https://linux.com/"
           echo "url=${URL}" >> "$GITHUB_OUTPUT"
-    steps:
       - name: Print URL
         shell: bash
         run: |
