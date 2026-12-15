@@ -13,11 +13,11 @@ jobs:
       - id: fetchPd
         uses: ./.github/actions/fetch-pd
       - run: |
-          echo "PDINCLUDEDIR: ${{ steps.fetchPd.outputs.includedir }}"
+          echo "PDINCLUDEDIR: ${{ steps.fetchPd.outputs.pdincludedir }}"
           echo "PDLIBDIR    : $PDLIBDIR"
         shell: bash
         env:
-          PDLIBDIR: ${{ steps.fetchPd.outputs.libdir }}
+          PDLIBDIR: ${{ steps.fetchPd.outputs.pdlibdir }}
 
   testMany:
     name: "matrix Job"
@@ -33,8 +33,8 @@ jobs:
       - id: fetchPd
         uses: ./.github/actions/fetch-pd
       - run: |
-          echo "PDINCLUDEDIR: ${{ steps.fetchPd.outputs.includedir }}"
+          echo "PDINCLUDEDIR: ${{ steps.fetchPd.outputs.pdincludedir }}"
           echo "PDLIBDIR    : $PDLIBDIR"
         shell: bash
         env:
-          PDLIBDIR: ${{ steps.fetchPd.outputs.libdir }}
+          PDLIBDIR: ${{ steps.fetchPd.outputs.pdlibdir }}

@@ -44,7 +44,11 @@ runs:
       id: finalize
       shell: bash
       run: |
-         includedir="${{ steps.windows.output.includedir }}${{ steps.windows.linux.includedir }}${{ steps.darwin.output.includedir }}"
-         libdir="${{ steps.windows.output.libdir }}${{ steps.windows.linux.libdir }}${{ steps.darwin.output.libdir }}"
-         echo "includedir=/usr/include/pd" | tee -a "$GITHUB_OUTPUT"
-         echo "libdir=/usr/lib/pd" | tee -a "$GITHUB_OUTPUT"
+         echo "FINALIZE"
+         echo "LINUX: ${{ steps.linux.output.includedir }} & ${{ steps.linux.output.libdir }}"
+         echo "macOS: ${{ steps.darwin.output.includedir }} & ${{ steps.darwin.output.libdir }}"
+         echo "Win32: ${{ steps.windows.output.includedir }} & ${{ steps.windows.output.libdir }}"
+         includedir="${{ steps.windows.output.includedir }}${{ steps.linux.output.includedir }}${{ steps.darwin.output.includedir }}"
+         libdir="${{ steps.windows.output.libdir }}${{ steps.linux.output.libdir }}${{ steps.darwin.output.libdir }}"
+         echo "includedir=${includedir}" | tee -a "$GITHUB_OUTPUT"
+         echo "libdir=${libdir}" | tee -a "$GITHUB_OUTPUT"
