@@ -1,0 +1,20 @@
+name: Duplicate output test
+
+on:
+  push:
+
+jobs:
+  doubleout:
+    name: Print OS name for each OS
+    runs-on: ubuntu-latest
+    steps:
+      - name: generate output
+        step: generate
+        shell: bash
+        run: |
+          echo "test=12" | tee -a "${GITHUB_OUTPUT}"
+          echo "test=another" | tee -a "${GITHUB_OUTPUT}"
+      - name: readback output
+        shell: bash
+        run: |
+          echo "TEST: ${{steps.generate.outputs.test}}"
