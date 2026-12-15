@@ -18,3 +18,39 @@ jobs:
         shell: bash
         run: |
           echo "$RUNNER_OS"
+
+  getOSurl:
+    name: Get URL based on OS
+    strategy:
+      matrix:
+        os:
+          - ubuntu-latest
+          - windows-latest
+          - macos-latest
+    runs-on: ${{ matrix.os }}
+    outputs:
+      url: ${{ steps.geturl.outputs.url }}
+    steps:
+      - name: Get URL based on OS
+        id: geturl
+        shell: bash
+        run: |
+          URL="unknown"
+          test "${RUNNER_OS}" != Linux || URL="https://linux.com/"
+          test "${RUNNER_OS}" != macOS || URL="https://linux.com/"
+          test "${RUNNER_OS}" != Windows || URL="https://linux.com/"
+          echo "url=${URL}" >> "$GITHUB_OUTPUT"
+    steps:
+      - name: Print URL
+        shell: bash
+        run: |
+          echo "URL: ${{ steps.geturl.outputs.url }}"
+
+  useOSurl:
+    name: Use OS-based URL from another job
+    runs-on: ubuntu-latest
+    needs: getOSurl
+    steps:
+      - env:
+          OSURL: ${{needs.getOSurl.outputs.url}}
+        run: echo "OSURL ${OSURL}"
