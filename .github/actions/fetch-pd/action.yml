@@ -1,3 +1,4 @@
+---
 name: 'Fetch Pd'
 description: 'Install Pd for your OS'
 inputs:
@@ -47,4 +48,3 @@ inputs:
            libdir="${{ steps.windows.output.libdir }}${{ steps.windows.linux.libdir }}${{ steps.darwin.output.libdir }}"
            echo "includedir=/usr/include/pd" | tee -a "$GITHUB_OUTPUT"
            echo "libdir=/usr/lib/pd" | tee -a "$GITHUB_OUTPUT"
-
