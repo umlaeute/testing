@@ -6,45 +6,45 @@ inputs:
     description: 'Pd version to get'
     required: true
     default: 0.57-0
-  outputs:
-    pdincludedir:
-      description: "location of Pd's headers"
-      value: ${{ steps.finalize.outputs.includedir }}
-    pdlibdir:
-      description: "location of Pd's libraries"
-      value: ${{ steps.finalize.outputs.libdir }}
-  runs:
-    using: "composite"
-    steps:
-      - name: Install for Windows
-        id: windows
-        if: runner.os == 'Windows'
-        shell: bash
-        run: |
-           echo "url=https://msp.ucsd.edu/Software/pd-${{ inputs.version }}.msw.zip" | tee -a "$GITHUB_OUTPUT"
-           echo "includedir=/windows/include" | tee -a "$GITHUB_OUTPUT"
-           echo "libdir=/windows/lib" | tee -a "$GITHUB_OUTPUT"
-      - name: Install for Linux
-        id: linux
-        if: runner.os == 'Linux'
-        shell: bash
-        run: |
-           echo "url=https://msp.ucsd.edu/Software/pd-${{ inputs.version }}.src.tar.gz" | tee -a "$GITHUB_OUTPUT"
-           echo "includedir=/linux/include" | tee -a "$GITHUB_OUTPUT"
-           echo "libdir=/linux/lib" | tee -a "$GITHUB_OUTPUT"
-      - name: Install for macOS
-        id: darwin
-        if: runner.os == 'macOS'
-        shell: bash
-        run: |
-           echo "url=https://msp.ucsd.edu/Software/pd-${{ inputs.version }}.macos.zip" | tee -a "$GITHUB_OUTPUT"
-           echo "includedir=/darwin/include" | tee -a "$GITHUB_OUTPUT"
-           echo "libdir=/darwin/lib" | tee -a "$GITHUB_OUTPUT"
-      - name: Finish up
-        id: finalize
-        shell: bash
-        run: |
-           includedir="${{ steps.windows.output.includedir }}${{ steps.windows.linux.includedir }}${{ steps.darwin.output.includedir }}"
-           libdir="${{ steps.windows.output.libdir }}${{ steps.windows.linux.libdir }}${{ steps.darwin.output.libdir }}"
-           echo "includedir=/usr/include/pd" | tee -a "$GITHUB_OUTPUT"
-           echo "libdir=/usr/lib/pd" | tee -a "$GITHUB_OUTPUT"
+outputs:
+  pdincludedir:
+    description: "location of Pd's headers"
+    value: ${{ steps.finalize.outputs.includedir }}
+  pdlibdir:
+    description: "location of Pd's libraries"
+    value: ${{ steps.finalize.outputs.libdir }}
+runs:
+  using: "composite"
+  steps:
+    - name: Install for Windows
+      id: windows
+      if: runner.os == 'Windows'
+      shell: bash
+      run: |
+         echo "url=https://msp.ucsd.edu/Software/pd-${{ inputs.version }}.msw.zip" | tee -a "$GITHUB_OUTPUT"
+         echo "includedir=/windows/include" | tee -a "$GITHUB_OUTPUT"
+         echo "libdir=/windows/lib" | tee -a "$GITHUB_OUTPUT"
+    - name: Install for Linux
+      id: linux
+      if: runner.os == 'Linux'
+      shell: bash
+      run: |
+         echo "url=https://msp.ucsd.edu/Software/pd-${{ inputs.version }}.src.tar.gz" | tee -a "$GITHUB_OUTPUT"
+         echo "includedir=/linux/include" | tee -a "$GITHUB_OUTPUT"
+         echo "libdir=/linux/lib" | tee -a "$GITHUB_OUTPUT"
+    - name: Install for macOS
+      id: darwin
+      if: runner.os == 'macOS'
+      shell: bash
+      run: |
+         echo "url=https://msp.ucsd.edu/Software/pd-${{ inputs.version }}.macos.zip" | tee -a "$GITHUB_OUTPUT"
+         echo "includedir=/darwin/include" | tee -a "$GITHUB_OUTPUT"
+         echo "libdir=/darwin/lib" | tee -a "$GITHUB_OUTPUT"
+    - name: Finish up
+      id: finalize
+      shell: bash
+      run: |
+         includedir="${{ steps.windows.output.includedir }}${{ steps.windows.linux.includedir }}${{ steps.darwin.output.includedir }}"
+         libdir="${{ steps.windows.output.libdir }}${{ steps.windows.linux.libdir }}${{ steps.darwin.output.libdir }}"
+         echo "includedir=/usr/include/pd" | tee -a "$GITHUB_OUTPUT"
+         echo "libdir=/usr/lib/pd" | tee -a "$GITHUB_OUTPUT"
