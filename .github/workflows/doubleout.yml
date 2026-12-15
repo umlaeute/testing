@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: generate output
-        step: generate
+        id: generate
         shell: bash
         run: |
           echo "test=12" | tee -a "${GITHUB_OUTPUT}"
