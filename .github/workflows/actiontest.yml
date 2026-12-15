@@ -9,6 +9,7 @@ jobs:
     name: "simple Job that runs only on linux"
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v6
       - id: fetchPd
         uses: ./.github/actions/fetch-pd
       - run: |
@@ -28,6 +29,7 @@ jobs:
           - macos-latest
     runs-on: ${{ matrix.os }}
     steps:
+      - uses: actions/checkout@v6
       - id: fetchPd
         uses: ./.github/actions/fetch-pd
       - run: |
